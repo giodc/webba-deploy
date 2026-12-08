@@ -132,9 +132,7 @@ class ManifestRegistrar {
 			$this->redirect_with_notice( 'error', $valid->get_error_message() );
 		}
 
-		$state = wp_create_nonce( 'webba_deploy_github_manifest_callback' );
-
-		set_transient( $this->state_transient_key(), $state, HOUR_IN_SECONDS );
+		$state = OAuthState::create( self::ACTION_MANIFEST_CALLBACK );
 
 		$manifest = $this->build_manifest();
 
@@ -164,10 +162,13 @@ class ManifestRegistrar {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$state = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['state'] ) ) : '';
 
-		if ( ! $this->verify_state( $state ) ) {
-			$this->redirect_with_notice( 'error', __( 'Invalid or expired setup state. Please try again.', 'webba-deploy' ) );
+		$valid = OAuthState::verify( $state, self::ACTION_MANIFEST_CALLBACK );
+
+		if ( is_wp_error( $valid ) ) {
+			$this->redirect_with_notice( 'error', $valid->get_error_message() );
 		}
 
+		// Clear legacy transient keys from older releases.
 		delete_transient( $this->state_transient_key() );
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -361,27 +362,7 @@ class ManifestRegistrar {
 	}
 
 	/**
-	 * Validate the OAuth state nonce.
-	 *
-	 * @param string $state State from query string.
-	 * @return bool
-	 */
-	private function verify_state( string $state ): bool {
-		if ( '' === $state ) {
-			return false;
-		}
-
-		$expected = get_transient( $this->state_transient_key() );
-
-		if ( ! is_string( $expected ) || '' === $expected ) {
-			return false;
-		}
-
-		return hash_equals( $expected, $state );
-	}
-
-	/**
-	 * Per-user manifest state transient.
+	 * Per-user manifest state transient (legacy key, cleared on callback/reset).
 	 */
 	private function state_transient_key(): string {
 		return 'webba_deploy_github_manifest_' . get_current_user_id();

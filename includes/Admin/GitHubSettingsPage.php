@@ -123,19 +123,23 @@ class GitHubSettingsPage {
 					?>
 				</li>
 			</ul>
-			<?php if ( 'manifest' === $source && ! $config->uses_wp_config() ) : ?>
-				<form
-					method="post"
-					action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
-					class="webba-deploy-inline-form"
-					onsubmit="return confirm('<?php echo esc_js( __( 'Remove the GitHub App from this site? You can register again with Set up with GitHub.', 'webba-deploy' ) ); ?>');"
-				>
-					<?php wp_nonce_field( 'webba_deploy_github_reset_app' ); ?>
-					<input type="hidden" name="action" value="webba_deploy_action" />
-					<input type="hidden" name="webba_deploy_action" value="github_reset_app" />
-					<?php submit_button( __( 'Remove App registration', 'webba-deploy' ), 'delete', 'submit', false ); ?>
-				</form>
-			<?php endif; ?>
+			<?php $this->render_reset_form( $config ); ?>
+			<?php
+			return;
+		}
+
+		if ( $config->uses_stored_credentials() && ! $config->uses_wp_config() ) {
+			?>
+			<p>
+				<strong><?php echo esc_html__( 'Status:', 'webba-deploy' ); ?></strong>
+				<?php echo esc_html__( 'Stored credentials could not be read', 'webba-deploy' ); ?>
+			</p>
+			<div class="notice notice-error inline">
+				<p>
+					<?php echo esc_html__( 'The stored GitHub App private key cannot be decrypted. This usually happens when the site authentication salts (AUTH_KEY, SECURE_AUTH_KEY, LOGGED_IN_KEY, NONCE_KEY) changed. Reset the authentication and set up the App again.', 'webba-deploy' ); ?>
+				</p>
+			</div>
+			<?php $this->render_reset_form( $config ); ?>
 			<?php
 			return;
 		}
@@ -176,6 +180,38 @@ class GitHubSettingsPage {
 				<?php echo esc_html__( 'You will name the App on GitHub, confirm read-only permissions, then choose which repositories to allow.', 'webba-deploy' ); ?>
 			</p>
 		<?php endif; ?>
+		<?php $this->render_reset_form( $config ); ?>
+		<?php
+	}
+
+	/**
+	 * Reset all GitHub authentication state (always available unless wp-config locks credentials).
+	 *
+	 * @param AppConfig|null $config Optional config; loaded when omitted.
+	 */
+	private function render_reset_form( ?AppConfig $config = null ): void {
+		$config = $config ?? new AppConfig();
+
+		if ( $config->uses_wp_config() ) {
+			return;
+		}
+		?>
+		<div class="webba-deploy-reset-auth">
+			<p class="description">
+				<?php echo esc_html__( 'Stuck after deauth, an expired setup, or a salt change? Clear stored App credentials and installation, then set up again.', 'webba-deploy' ); ?>
+			</p>
+			<form
+				method="post"
+				action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
+				class="webba-deploy-inline-form"
+				onsubmit="return confirm('<?php echo esc_js( __( 'Reset GitHub authentication? This removes the stored App credentials and installation from this site. You can set up again from scratch.', 'webba-deploy' ) ); ?>');"
+			>
+				<?php wp_nonce_field( 'webba_deploy_github_reset_app' ); ?>
+				<input type="hidden" name="action" value="webba_deploy_action" />
+				<input type="hidden" name="webba_deploy_action" value="github_reset_app" />
+				<?php submit_button( __( 'Reset GitHub authentication', 'webba-deploy' ), 'delete', 'submit', false ); ?>
+			</form>
+		</div>
 		<?php
 	}
 
@@ -270,7 +306,7 @@ class GitHubSettingsPage {
 					$message = __( 'GitHub App registered. Continue installation to choose repositories.', 'webba-deploy' );
 					break;
 				case 'reset':
-					$message = __( 'GitHub App registration removed from this site.', 'webba-deploy' );
+					$message = __( 'GitHub authentication cleared. You can set up with GitHub again.', 'webba-deploy' );
 					break;
 				default:
 					return;

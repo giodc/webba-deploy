@@ -4,7 +4,7 @@ Tags: github, deploy, theme, update, git
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,11 @@ Deploy requests are authenticated by separate plugin and theme secrets. Send the
 
 == Changelog ==
 
+= 1.0.4 =
+* Fix: GitHub setup/installation state uses a signed HMAC token (valid 6 hours), so "Invalid or expired setup state" no longer fails after object-cache flushes or slow GitHub App creation. Legacy WordPress nonces still verify during upgrade.
+* New: **Reset GitHub authentication** is always available on the GitHub settings page (unless credentials come from wp-config). Clears App credentials, installation, and install-token/repo caches — use after deauth, expired setup, or salt changes.
+* Improve: Clearer setup-state error messages (missing, expired, wrong admin user).
+
 = 1.0.3 =
 * Security: push-to-deploy secrets are split by package type and only shown to users who can deploy that type.
 * Security: deploy secrets are compared verbatim, sent in the `X-Webba-Deploy-Secret` header by default, and rate limiting now counts only failed attempts.
@@ -137,6 +142,9 @@ Deploy requests are authenticated by separate plugin and theme secrets. Send the
 * Initial release: public GitHub plugin and theme deploy, admin dashboard, deploy logging.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Hardens GitHub setup against expired/missing state, and adds an always-available Reset GitHub authentication action after deauth or salt changes.
 
 = 1.0.3 =
 Push-to-deploy secrets are now separate for plugins and themes. Existing secrets are migrated automatically and legacy `?secret=` URLs keep working; prefer the `X-Webba-Deploy-Secret` header. Automatic self-updates are now opt-in.

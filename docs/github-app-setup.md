@@ -61,13 +61,16 @@ Webhooks are **not** required for deploy (optional for future auto-deploy).
 ## Remove / reset
 
 - **Disconnect installation** — removes repository access from this site; App remains on GitHub.
-- **Remove App registration** — deletes stored credentials (one-click setup only). Use **Set up with GitHub** again to recreate.
+- **Reset GitHub authentication** — always available on **Webba Deploy → GitHub** (unless credentials come from wp-config). Deletes stored App credentials, the installation, and cached install-token/repo lists. Use **Set up with GitHub** again afterward. Use this after deauth, expired setup, or when salts changed and the private key cannot be decrypted.
 
 ## Troubleshooting
 
 | Issue | Fix |
 |-------|-----|
+| `Invalid or expired setup state` / missing state | Update to **1.0.5+** (HMAC state valid for 6 hours). Then **Reset GitHub authentication** and run **Set up with GitHub** once in the same browser session. |
+| Setup started by a different admin | Finish as the same WordPress user who clicked Set up, or Reset and start again. |
 | Manifest error `"url" wasn't supplied` | Usually a malformed manifest (e.g. `hook_attributes` without a webhook URL). Update the plugin and retry. |
 | Manifest error `redirect_url must be a valid URL` | Update the plugin — manifest URLs must not contain `&` query separators. Use admin-post callback URLs. |
+| App shows "Not set up" but credentials exist after changing salts | Use **Reset GitHub authentication**, then run **Set up with GitHub** again. |
 | Private option disabled | Complete **Set up with GitHub** and **Install GitHub App** on the GitHub settings page. |
 | No repos in dropdown | On GitHub, edit the App installation and grant repository access. |
