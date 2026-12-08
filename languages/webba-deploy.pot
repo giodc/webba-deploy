@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Webba Deploy 1.0.3\n"
+"Project-Id-Version: Webba Deploy 1.0.4\n"
 "Report-Msgid-Bugs-To: https://github.com/giodc/webba-deploy/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-30T23:52:09+00:00\n"
+"POT-Creation-Date: 2026-11-11T00:13:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: webba-deploy\n"
@@ -147,7 +147,7 @@ msgid "GitHub App configured"
 msgstr ""
 
 #: includes/Admin/AddPackagePage.php:225
-#: includes/Admin/GitHubSettingsPage.php:172
+#: includes/Admin/GitHubSettingsPage.php:178
 msgid "Set up with GitHub"
 msgstr ""
 
@@ -208,7 +208,7 @@ msgid "Package saved."
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:116
-#: includes/Admin/Menu.php:467
+#: includes/Admin/Menu.php:465
 msgid "Package removed."
 msgstr ""
 
@@ -409,8 +409,9 @@ msgid "See webba-deploy-config-sample.php and docs/github-app-setup.md."
 msgstr ""
 
 #: includes/Admin/GitHubSettingsPage.php:106
-#: includes/Admin/GitHubSettingsPage.php:147
-#: includes/Admin/GitHubSettingsPage.php:227
+#: includes/Admin/GitHubSettingsPage.php:136
+#: includes/Admin/GitHubSettingsPage.php:153
+#: includes/Admin/GitHubSettingsPage.php:252
 msgid "Status:"
 msgstr ""
 
@@ -432,86 +433,94 @@ msgstr ""
 msgid "App ID %1$s — slug %2$s"
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:131
-msgid "Remove the GitHub App from this site? You can register again with Set up with GitHub."
+#: includes/Admin/GitHubSettingsPage.php:137
+msgid "Stored credentials could not be read"
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:136
-msgid "Remove App registration"
+#: includes/Admin/GitHubSettingsPage.php:141
+msgid "The stored GitHub App private key cannot be decrypted. This usually happens when the site authentication salts (AUTH_KEY, SECURE_AUTH_KEY, LOGGED_IN_KEY, NONCE_KEY) changed. Reset the authentication and set up the App again."
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:148
+#: includes/Admin/GitHubSettingsPage.php:154
 msgid "Not set up"
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:152
+#: includes/Admin/GitHubSettingsPage.php:158
 msgid "One-click setup is not available yet"
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:156
+#: includes/Admin/GitHubSettingsPage.php:162
 msgid "For local development: start an HTTPS tunnel (e.g. ngrok), point WordPress Address to that URL, or add WEBBA_DEPLOY_GITHUB_PUBLIC_URL in wp-config.php. See docs/github-app-setup.md."
 msgstr ""
 
 #. translators: %s: public HTTPS site URL used in the GitHub App manifest
-#: includes/Admin/GitHubSettingsPage.php:164
+#: includes/Admin/GitHubSettingsPage.php:170
 #, php-format
 msgid "GitHub will use this site URL: %s"
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:176
+#: includes/Admin/GitHubSettingsPage.php:182
 msgid "You will name the App on GitHub, confirm read-only permissions, then choose which repositories to allow."
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:191
-msgid "Set up the GitHub App first."
-msgstr ""
-
-#: includes/Admin/GitHubSettingsPage.php:198
-msgid "Connected as"
+#: includes/Admin/GitHubSettingsPage.php:197
+msgid "Reset GitHub authentication? This removes the stored App credentials and installation from this site. You can set up again from scratch."
 msgstr ""
 
 #: includes/Admin/GitHubSettingsPage.php:202
-msgid "To change repositories, open the App installation on GitHub and adjust access, then click Reconnect."
-msgstr ""
-
-#: includes/Admin/GitHubSettingsPage.php:204
-msgid "Disconnect this installation? Private deploys will stop until you reconnect."
-msgstr ""
-
-#: includes/Admin/GitHubSettingsPage.php:208
-msgid "Disconnect installation"
+msgid "Reset GitHub authentication"
 msgstr ""
 
 #: includes/Admin/GitHubSettingsPage.php:216
+msgid "Set up the GitHub App first."
+msgstr ""
+
+#: includes/Admin/GitHubSettingsPage.php:223
+msgid "Connected as"
+msgstr ""
+
+#: includes/Admin/GitHubSettingsPage.php:227
+msgid "To change repositories, open the App installation on GitHub and adjust access, then click Reconnect."
+msgstr ""
+
+#: includes/Admin/GitHubSettingsPage.php:229
+msgid "Disconnect this installation? Private deploys will stop until you reconnect."
+msgstr ""
+
+#: includes/Admin/GitHubSettingsPage.php:233
+msgid "Disconnect installation"
+msgstr ""
+
+#: includes/Admin/GitHubSettingsPage.php:241
 msgid "Reconnect / change repositories"
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:228
+#: includes/Admin/GitHubSettingsPage.php:253
 msgid "App not installed on an account yet"
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:235
+#: includes/Admin/GitHubSettingsPage.php:260
 msgid "Continue GitHub App installation"
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:239
+#: includes/Admin/GitHubSettingsPage.php:264
 msgid "The App is registered — finish on GitHub by choosing your user or organization, then \"Only select repositories\" (recommended)."
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:264
+#: includes/Admin/GitHubSettingsPage.php:289
 msgid "GitHub App connected successfully."
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:267
+#: includes/Admin/GitHubSettingsPage.php:292
 msgid "GitHub installation disconnected."
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:270
-#: includes/GitHub/ManifestRegistrar.php:199
+#: includes/Admin/GitHubSettingsPage.php:295
+#: includes/GitHub/ManifestRegistrar.php:197
 msgid "GitHub App registered. Continue installation to choose repositories."
 msgstr ""
 
-#: includes/Admin/GitHubSettingsPage.php:273
+#: includes/Admin/GitHubSettingsPage.php:298
 msgid "GitHub App registration removed from this site."
 msgstr ""
 
@@ -530,61 +539,61 @@ msgstr ""
 msgid "App credentials are defined in wp-config.php and cannot be removed here."
 msgstr ""
 
-#: includes/Admin/Menu.php:306
+#: includes/Admin/Menu.php:304
 msgid "GitHub App disconnected."
 msgstr ""
 
-#: includes/Admin/Menu.php:327
-#: includes/Admin/Menu.php:460
+#: includes/Admin/Menu.php:325
+#: includes/Admin/Menu.php:458
 #: includes/Core/UpgraderFactory.php:101
 msgid "Invalid package type."
 msgstr ""
 
-#: includes/Admin/Menu.php:367
-#: includes/Admin/Menu.php:401
+#: includes/Admin/Menu.php:365
+#: includes/Admin/Menu.php:399
 msgid "Invalid package."
 msgstr ""
 
-#: includes/Admin/Menu.php:411
+#: includes/Admin/Menu.php:409
 #: includes/Core/DeployService.php:108
 #: includes/Core/DeployService.php:133
 #: includes/Core/DeployService.php:177
 msgid "Package not found."
 msgstr ""
 
-#: includes/Admin/Menu.php:418
+#: includes/Admin/Menu.php:416
 msgid "Enter a valid Git branch name."
 msgstr ""
 
-#: includes/Admin/Menu.php:428
+#: includes/Admin/Menu.php:426
 msgid "Could not update the branch."
 msgstr ""
 
-#: includes/Admin/Menu.php:471
+#: includes/Admin/Menu.php:469
 msgid "Could not remove package."
 msgstr ""
 
-#: includes/Admin/Menu.php:496
+#: includes/Admin/Menu.php:494
 msgid "Connect the GitHub App before adding a private package."
 msgstr ""
 
-#: includes/Admin/Menu.php:504
+#: includes/Admin/Menu.php:502
 msgid "Select a repository from the list."
 msgstr ""
 
-#: includes/Admin/Menu.php:517
+#: includes/Admin/Menu.php:515
 msgid "Invalid GitHub repository URL."
 msgstr ""
 
-#: includes/Admin/Menu.php:539
+#: includes/Admin/Menu.php:537
 msgid "This repository is private. Connect the GitHub App (Webba Deploy → GitHub) and grant it access to add it."
 msgstr ""
 
-#: includes/Admin/Menu.php:556
+#: includes/Admin/Menu.php:554
 msgid "A package with this slug already exists."
 msgstr ""
 
-#: includes/Admin/Menu.php:572
+#: includes/Admin/Menu.php:570
 msgid "Could not save package."
 msgstr ""
 
@@ -799,25 +808,25 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: includes/GitHub/ConnectController.php:85
+#: includes/GitHub/ConnectController.php:87
 msgid "Set up the GitHub App first (Webba Deploy → GitHub → Set up with GitHub)."
 msgstr ""
 
-#: includes/GitHub/ConnectController.php:114
+#: includes/GitHub/ConnectController.php:110
 msgid "Invalid or expired connection state. Please try again."
 msgstr ""
 
-#: includes/GitHub/ConnectController.php:123
+#: includes/GitHub/ConnectController.php:119
 msgid "GitHub did not return an installation ID."
 msgstr ""
 
 #. translators: %s: GitHub account login
-#: includes/GitHub/ConnectController.php:138
+#: includes/GitHub/ConnectController.php:134
 #, php-format
 msgid "Connected to GitHub as %s. Only repositories you selected on GitHub are available."
 msgstr ""
 
-#: includes/GitHub/ConnectController.php:217
+#: includes/GitHub/ConnectController.php:213
 msgid "Connected, but no repositories are available. Edit the GitHub App installation and grant access to at least one repository."
 msgstr ""
 
@@ -869,69 +878,69 @@ msgstr ""
 msgid "Could not sign the GitHub App JWT."
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:144
+#: includes/GitHub/ManifestRegistrar.php:142
 msgid "Could not determine a public site URL for the GitHub App manifest."
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:168
+#: includes/GitHub/ManifestRegistrar.php:166
 msgid "Invalid or expired setup state. Please try again."
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:177
+#: includes/GitHub/ManifestRegistrar.php:175
 msgid "GitHub did not return an authorization code."
 msgstr ""
 
 #. translators: %s: WordPress site title or hostname
-#: includes/GitHub/ManifestRegistrar.php:240
+#: includes/GitHub/ManifestRegistrar.php:238
 #, php-format
 msgid "Webba Deploy — %s"
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:276
+#: includes/GitHub/ManifestRegistrar.php:274
 msgid "homepage URL"
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:277
+#: includes/GitHub/ManifestRegistrar.php:275
 msgid "redirect URL"
 msgstr ""
 
 #. translators: 1: URL field label, 2: URL value
-#: includes/GitHub/ManifestRegistrar.php:288
+#: includes/GitHub/ManifestRegistrar.php:286
 #, php-format
 msgid "GitHub App %1$s is not valid: %2$s"
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:299
+#: includes/GitHub/ManifestRegistrar.php:297
 msgid "GitHub App callback URL is missing."
 msgstr ""
 
 #. translators: %s: callback URL
-#: includes/GitHub/ManifestRegistrar.php:311
+#: includes/GitHub/ManifestRegistrar.php:309
 #, php-format
 msgid "GitHub App callback URL is not valid: %s"
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:336
+#: includes/GitHub/ManifestRegistrar.php:334
 msgid "Could not build GitHub App manifest."
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:344
+#: includes/GitHub/ManifestRegistrar.php:342
 msgid "Redirecting to GitHub…"
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:347
+#: includes/GitHub/ManifestRegistrar.php:345
 msgid "Redirecting to GitHub to create your App…"
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:351
+#: includes/GitHub/ManifestRegistrar.php:349
 msgid "Click Continue to open GitHub."
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:352
+#: includes/GitHub/ManifestRegistrar.php:350
 msgid "Continue to GitHub"
 msgstr ""
 
-#: includes/GitHub/ManifestRegistrar.php:420
+#: includes/GitHub/ManifestRegistrar.php:412
 msgid "Invalid GitHub install URL."
 msgstr ""
 

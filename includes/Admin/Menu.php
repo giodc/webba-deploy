@@ -276,9 +276,7 @@ class Menu {
 			exit;
 		}
 
-		$github = new \WebbaDeploy\GitHub\ConnectController();
-		$github->disconnect();
-		$github->reset_app_credentials();
+		( new \WebbaDeploy\GitHub\ConnectController() )->reset_authentication();
 
 		wp_safe_redirect(
 			self::github_settings_url(

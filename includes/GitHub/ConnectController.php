@@ -17,6 +17,8 @@ use WebbaDeploy\Security\Capability;
  */
 class ConnectController {
 
+	private const STATE_ACTION = 'webba_deploy_github_connect';
+
 	/**
 	 * App credentials reader.
 	 *
@@ -86,13 +88,7 @@ class ConnectController {
 			);
 		}
 
-		$state = wp_create_nonce( 'webba_deploy_github_connect' );
-
-		set_transient(
-			$this->state_transient_key(),
-			$state,
-			HOUR_IN_SECONDS
-		);
+		$state = OAuthState::create( self::STATE_ACTION );
 
 		return sprintf(
 			'https://github.com/apps/%s/installations/new?state=%s',
@@ -110,10 +106,13 @@ class ConnectController {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$state = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['state'] ) ) : '';
 
-		if ( ! $this->verify_state( $state ) ) {
-			$this->redirect_with_notice( 'error', __( 'Invalid or expired connection state. Please try again.', 'webba-deploy' ) );
+		$valid = OAuthState::verify( $state, self::STATE_ACTION );
+
+		if ( is_wp_error( $valid ) ) {
+			$this->redirect_with_notice( 'error', $valid->get_error_message() );
 		}
 
+		// Clear legacy transient keys from older releases.
 		delete_transient( $this->state_transient_key() );
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -243,26 +242,37 @@ class ConnectController {
 	}
 
 	/**
-	 * Verify OAuth state nonce.
+	 * Clear every GitHub authentication artifact this site can control.
 	 *
-	 * @param string $state State from query string.
+	 * Use after deauth, salt rotation, or repeated "expired setup state" errors.
 	 */
-	private function verify_state( string $state ): bool {
-		if ( '' === $state ) {
-			return false;
+	public function reset_authentication(): void {
+		$this->disconnect();
+		$this->reset_app_credentials();
+
+		$user_id = get_current_user_id();
+
+		delete_transient( 'webba_deploy_github_manifest_' . $user_id );
+		delete_transient( $this->state_transient_key() );
+
+		// Drop any leftover install-token / repo-list caches for this site.
+		global $wpdb;
+		if ( isset( $wpdb ) && $wpdb instanceof \wpdb ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
+					$wpdb->esc_like( '_transient_webba_deploy_it_' ) . '%',
+					$wpdb->esc_like( '_transient_timeout_webba_deploy_it_' ) . '%',
+					$wpdb->esc_like( '_transient_webba_deploy_repos_' ) . '%',
+					$wpdb->esc_like( '_transient_timeout_webba_deploy_repos_' ) . '%'
+				)
+			);
 		}
-
-		$expected = get_transient( $this->state_transient_key() );
-
-		if ( ! is_string( $expected ) || '' === $expected ) {
-			return false;
-		}
-
-		return hash_equals( $expected, $state );
 	}
 
 	/**
-	 * Per-user state transient key.
+	 * Per-user state transient key (legacy).
 	 */
 	private function state_transient_key(): string {
 		return 'webba_deploy_github_state_' . get_current_user_id();
